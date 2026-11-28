@@ -27,11 +27,7 @@ The main aim of this project is to reduce manual work and organize internship-re
 - View personal profile details.
 - Save internships for later using browser local storage.
 
-### 3. Company Module
-- Company registration and login through backend APIs.
-- Create and manage internship opportunities.
-- View applicants and manage application-related information.
-- Access company-specific operations through protected APIs.
+
 
 ## Technologies Used
 
@@ -78,7 +74,7 @@ CampusConnect/
 ├── reset-admin-password.js  # Admin password reset utility
 ├── schema_additions.sql      # Additive users-table migration
 ├── package.json
-├── .env.example
+├── 
 ├── .gitignore
 ├── README.md
 ├── README_SETUP.md
