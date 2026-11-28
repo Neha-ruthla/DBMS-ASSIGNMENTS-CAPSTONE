@@ -1,87 +1,224 @@
 # CampusConnect – Smart Internship Management System
 
-CampusConnect is a web-based application developed to make the internship management process easier for students, administrators and companies. It provides a common platform where students can explore internship opportunities, apply for internships and track their application status.
+**A Web-Based Internship Management Platform**
 
-The system also provides an Admin workspace to manage student records, company details, internships, applications and interview information. The backend includes company-related registration and management APIs.
+## Live Project Links
 
-The main aim of this project is to reduce manual work and organize internship-related information in one place.
+| Resource | Link |
+|---|---|
+| Live Application | https://dbms-capstone-six.vercel.app/ |
+| Backend API | https://campusconnect-api-production-07c06932.up.railway.app/ |
+| Backend Health Check | https://campusconnect-api-production-07c06932.up.railway.app/health |
+| GitHub Repository | YOUR_GITHUB_REPOSITORY_LINK |
 
-## Project Features
+---
 
-### 1. Admin Module
+## 1. Project Overview
+
+CampusConnect is a web-based Smart Internship Management System developed to organize and simplify internship-related activities within a college environment.
+
+The platform provides a centralized system where students can explore available internship opportunities, submit applications and track their application status. It also provides an Admin workspace to manage student records, company details, internship opportunities, applications and interview information.
+
+The backend includes authentication, database connectivity and company-related registration and management APIs. The application uses a relational MySQL database to maintain structured records and relationships between different entities.
+
+The primary objective of CampusConnect is to reduce manual record management and bring important internship-related information together in one platform.
+
+## 2. Project Objectives
+
+- Develop a centralized platform for internship management.
+- Maintain student, company and internship records in a structured database.
+- Allow students to explore and apply for internship opportunities.
+- Provide application tracking functionality.
+- Enable administrators to manage internship-related records.
+- Implement authentication and protected backend routes.
+- Integrate the React frontend with REST APIs.
+- Demonstrate practical implementation of database management and full-stack development.
+
+## 3. Project Modules and Features
+
+### 3.1 Admin Module
+
+The Admin module provides access to the main internship management operations.
+
+**Features:**
+
 - Admin login with authentication.
-- Dashboard to view students and application details.
-- Manage student records.
+- Dashboard displaying student and application information.
+- View and manage student records.
 - Add, update, view and delete company information.
-- Manage internship opportunities.
-- Manage student applications and interview records.
+- Create and manage internship opportunities.
+- Manage student internship applications.
+- Maintain interview-related records.
 - View dashboard analytics and reports.
 - Access calendar, notifications, profile and support pages.
-- Protected Admin APIs for secure data management.
+- Protected Admin APIs for authorized data management.
 
-### 2. Student Module
+### 3.2 Student Module
+
+The Student module allows students to interact with available internship opportunities.
+
+**Features:**
+
 - Student registration and login.
 - View available internship opportunities.
 - Apply for internships.
 - Track submitted applications.
-- View personal profile details.
+- View personal profile information.
 - Save internships for later using browser local storage.
 
+### 3.3 Backend and Authentication
 
+The backend handles API requests, authentication and communication with the MySQL database.
 
-## Technologies Used
+**Implemented backend components include:**
+
+- User registration and login routes.
+- JWT-based authentication.
+- Password hashing using bcryptjs.
+- Database connection using MySQL2.
+- Protected routes and role-based authorization.
+- Student and internship management APIs.
+- Company-related registration and management APIs.
+- Backend health-check endpoint.
+
+## 4. Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| HTML, CSS | Page structure and styling |
+| HTML5 | Web page structure |
+| CSS3 | Styling and layout |
 | JavaScript | Application functionality |
 | React.js | Frontend development |
 | Vite | Frontend development and build tool |
 | Node.js | Backend runtime environment |
 | Express.js | REST API development |
-| MySQL | Database management |
-| MySQL2 | Database connectivity |
-| JWT | User authentication |
+| MySQL | Relational database management |
+| MySQL2 | Node.js and MySQL connectivity |
+| JWT | Authentication and authorization |
 | bcryptjs | Password hashing |
 | Recharts | Dashboard charts and analytics |
-| Git & GitHub | Version control and project management |
+| Git | Version control |
+| GitHub | Source code management |
 | Railway | Backend and database deployment |
 | Vercel | Frontend deployment |
 
-## Database Tables
+## 5. System Architecture
 
-The project uses MySQL to store and manage internship-related records.
+CampusConnect follows a frontend-backend-database architecture.
 
-The main database tables are:
+### Architecture Components
 
-- **students** – Stores student details.
-- **companies** – Stores company information.
-- **internships** – Stores internship opportunities.
-- **applications** – Maintains student internship applications.
-- **interviews** – Stores interview-related details.
-- **skills** – Stores available skills.
-- **internship_skills** – Maintains the relationship between internships and skills.
-- **users** – Stores login credentials and user roles for authentication.
+**1. Frontend Layer**
 
-## Project Structure
+- Developed using React.js and Vite.
+- Provides the user interface for Admin and Student operations.
+- Sends API requests to the backend.
+- Displays information received from the server.
+
+**2. Backend Layer**
+
+- Developed using Node.js and Express.js.
+- Handles application logic and API requests.
+- Performs authentication and authorization.
+- Communicates with the MySQL database.
+
+**3. Database Layer**
+
+- Uses MySQL for structured data storage.
+- Maintains student, company, internship and application records.
+- Uses primary keys and foreign key relationships to maintain data consistency.
+
+### Application Flow
+
+```text
+          User
+           |
+           v
+    React Frontend
+       (Vite)
+           |
+           | HTTP Requests
+           v
+    Express.js Backend
+       (Node.js)
+           |
+           | MySQL Queries
+           v
+      MySQL Database
+           |
+           v
+    Response to Frontend
+```
+
+## 6. Database Design
+
+CampusConnect uses MySQL as its relational database management system.
+
+The database contains eight main tables that organize information related to users, students, companies, internships and applications.
+
+| Table Name | Description |
+|---|---|
+| `users` | Stores login credentials and user roles for authentication |
+| `students` | Stores student information |
+| `companies` | Stores company details |
+| `internships` | Stores internship opportunity information |
+| `applications` | Maintains student internship application records |
+| `interviews` | Stores interview-related information |
+| `skills` | Stores available skill records |
+| `internship_skills` | Maintains relationships between internships and skills |
+
+### Database Relationships
+
+- A student can submit multiple internship applications.
+- An internship can receive applications from multiple students.
+- Companies are associated with internship opportunities.
+- Applications connect students with internships.
+- Interviews maintain information related to the application process.
+- The `internship_skills` table connects internship records with required skills.
+- The `users` table maintains authentication details and role information.
+
+Primary keys and foreign key constraints are used to establish relationships and maintain referential integrity.
+
+## 7. Project Structure
+
+The following structure represents the main project files and directories:
 
 ```text
 CampusConnect/
-├── server.js                 # Express app, REST endpoints, CORS and health check
-├── auth.routes.js            # Registration, login, JWT authentication
-├── db.js                     # MySQL connection pool
-├── create-admin.js           # Creates the initial Admin account
-├── reset-admin-password.js  # Admin password reset utility
-├── schema_additions.sql      # Additive users-table migration
+│
+├── server.js
+│   └── Express application, REST endpoints,
+│       CORS configuration and health check
+│
+├── auth.routes.js
+│   └── Registration, login and JWT authentication
+│
+├── db.js
+│   └── MySQL database connection pool
+│
+├── create-admin.js
+│   └── Initial Admin account creation
+│
+├── reset-admin-password.js
+│   └── Admin password reset utility
+│
+├── schema_additions.sql
+│   └── Authentication-related database migration
+│
 ├── package.json
-├── 
+│
 ├── .gitignore
+│
 ├── README.md
+│
 ├── README_SETUP.md
+│
 └── frontend/
+    │
     ├── index.html
     ├── package.json
     ├── vite.config.js
+    │
     └── src/
         ├── main.jsx
         ├── App.jsx
@@ -89,79 +226,101 @@ CampusConnect/
         ├── Analytics.jsx
         ├── Analytics.css
         ├── index.css
+        │
         └── assets/
 ```
 
-## Installation and Setup
+## 8. Installation and Setup
+
+Follow these steps to run CampusConnect locally.
 
 ### Prerequisites
 
-Before running the project, make sure the following are installed:
+Make sure the following software is installed:
 
 - Node.js
 - npm
 - MySQL Server
 - MySQL Workbench (optional)
+- Git
 
-### 1. Clone the Repository
+### Step 1: Clone the Repository
 
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_LINK
 ```
 
-Move into the project folder:
+Navigate to the project directory:
 
 ```bash
 cd CampusConnect
 ```
 
-### 2. Install Backend Dependencies
+### Step 2: Install Backend Dependencies
+
+From the root project directory, run:
 
 ```bash
 npm install
 ```
 
-### 3. Configure Environment Variables
+### Step 3: Configure Environment Variables
 
-Create a `.env` file in the root directory using `.env.example` as a reference.
+Create a `.env` file in the root directory.
 
-Add the required database credentials, JWT secret and Admin account details.
+Add the required configuration values according to your database and authentication setup.
 
-Do not upload the `.env` file to GitHub.
+Example:
 
-### 4. Setup the Database
+```env
+PORT=3000
+
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=SmartInternshipDB
+
+JWT_SECRET=your_secret_key
+```
+
+Use the actual environment variable names expected by `db.js` and the authentication files.
+
+**Important:** Do not upload `.env` files or database passwords to GitHub.
+
+### Step 4: Configure the Database
 
 1. Open MySQL Workbench.
-2. Create a database named `SmartInternshipDB`.
-3. Make sure the required core tables are available.
-4. Run `schema_additions.sql` to create the authentication-related users table.
-5. Check that the database tables have been created successfully.
+2. Create the database named `SmartInternshipDB`.
+3. Import the project's core database tables.
+4. Run `schema_additions.sql` to create the authentication-related users table, if it is not already present.
+5. Verify that the required eight tables are available.
+6. Check the database connection settings in the backend configuration.
 
-### 5. Create Admin Account
+### Step 5: Create the Initial Admin Account
 
-Run the following command from the project root:
+Run the following command from the root directory:
 
 ```bash
 npm run admin
 ```
 
-This command creates the initial Admin account using the environment variables configured in the `.env` file.
+This command executes the Admin creation utility using the configured environment variables.
 
-### 6. Install Frontend Dependencies
+### Step 6: Install Frontend Dependencies
 
-Move into the frontend directory:
+Open another terminal and navigate to the frontend directory:
 
 ```bash
 cd frontend
 ```
 
-Install the required packages:
+Install the frontend dependencies:
 
 ```bash
 npm install
 ```
 
-### 7. Start the Application
+### Step 7: Start the Application
 
 Start the backend from the root project directory:
 
@@ -169,85 +328,139 @@ Start the backend from the root project directory:
 npm start
 ```
 
-Open another terminal and move to the frontend directory:
+Start the frontend in a separate terminal:
 
 ```bash
+cd frontend
 npm run dev
 ```
 
-The frontend will normally run at:
+The frontend development server normally runs at:
 
 ```text
 http://localhost:5173
 ```
 
-The backend runs at:
+The backend runs on the port configured in the environment variables.
+
+## 9. Deployment
+
+The application is deployed using Vercel and Railway.
+
+### Frontend Deployment – Vercel
+
+The React frontend is deployed on Vercel.
+
+Live URL:
+
+https://dbms-capstone-six.vercel.app/
+
+The frontend communicates with the backend using the configured `VITE_API_URL` environment variable.
+
+### Backend Deployment – Railway
+
+The Node.js and Express.js backend is hosted on Railway.
+
+Backend URL:
+
+https://campusconnect-api-production-07c06932.up.railway.app/
+
+The backend provides API endpoints for authentication and internship management operations.
+
+### Database Deployment – Railway MySQL
+
+The MySQL database is hosted on Railway and connected to the backend through the configured database environment variables.
+
+This allows the deployed backend to access and manage application records.
+
+### Backend Health Check
+
+The health-check endpoint can be used to verify whether the backend service is responding.
 
 ```text
-http://localhost:3000
+https://campusconnect-api-production-07c06932.up.railway.app/health
 ```
 
-## Deployment
+Expected response:
 
-The project is deployed using Railway and Vercel.
+```json
+{
+  "status": "ok",
+  "service": "CampusConnect API"
+}
+```
 
-### Backend and Database – Railway
+## 10. Testing and Verification
 
-Railway is used to host the Node.js backend and MySQL database.
+The following operations can be used to verify the main project functionality:
 
-The backend provides REST APIs for authentication, student management, internships, applications and other project operations.
+| No. | Test Case | Expected Result |
+|---|---|---|
+| 1 | Open the deployed frontend | Application loads successfully |
+| 2 | Access backend health endpoint | Backend returns a successful health response |
+| 3 | Check database connection | Backend connects to MySQL |
+| 4 | Student registration | Student account is registered |
+| 5 | Student login | Valid credentials allow login |
+| 6 | Admin login | Authorized Admin can access the Admin workspace |
+| 7 | Manage student records | Student information can be managed |
+| 8 | Manage company records | Company information can be managed |
+| 9 | Manage internships | Internship records can be managed |
+| 10 | Submit internship application | Application information is stored |
+| 11 | Track application status | Submitted application information is displayed |
+| 12 | Database verification | Updated records are reflected in MySQL |
 
-### Frontend – Vercel
+## 11. Security and Data Management
 
-Vercel is used to deploy the React frontend.
+The project uses the following security and data-management practices:
 
-The frontend communicates with the deployed backend through the configured API URL.
-
-The `VITE_API_URL` environment variable is used to connect the frontend with the backend.
-
-## Testing
-
-The following operations can be checked while testing the project:
-
-1. Check whether the backend server is running.
-2. Verify the database connection.
-3. Register and log in as a student.
-4. Log in as an Admin.
-5. Add and update student records.
-6. Create and manage internship records.
-7. Submit an internship application.
-8. Check the application status.
-9. Verify that the updated records are stored in MySQL.
-10. Check access restrictions for different user roles.
-
-## Security and Data Management
-
-- Passwords are stored using bcryptjs hashing.
-- JWT is used for authentication.
-- Role-based authorization is implemented for protected routes.
+- Passwords are hashed using bcryptjs instead of being stored as plain text.
+- JWT is used to authenticate users.
+- Role-based authorization is applied to protected routes.
 - Parameterized SQL queries are used for database operations.
-- Environment variables are used to store sensitive configuration details.
-- CORS is configured to allow communication between the deployed frontend and backend.
+- Environment variables are used for sensitive configuration.
+- CORS is configured to support communication between the deployed frontend and backend.
+- Database relationships help maintain consistency between related records.
 
-## Future Improvements
+## 12. Limitations and Future Improvements
 
-Some features that can be added in future versions include:
+The current system provides the core foundation for internship management. The following enhancements can be considered in future versions:
 
+- Resume upload and document management.
 - Email notifications for application updates.
-- Resume upload and management.
-- Advanced internship recommendation based on student skills.
-- Company dashboard in the frontend.
-- Advanced reports and data export.
-- Improved search and filtering options.
+- Internship recommendations based on student skills.
+- A dedicated company dashboard in the frontend.
+- Advanced search and filtering options.
+- Application status notifications.
+- Report generation and data export.
+- Additional analytics for internship and application records.
 
-## Conclusion
+## 13. Learning Outcomes
 
-CampusConnect provides a structured way to manage internship-related activities within a college environment. It brings student information, company details, internship opportunities, applications and interview records together in one application.
+Developing CampusConnect provided practical experience in:
 
-Working on this project helped in understanding frontend and backend development, REST API integration, database connectivity, authentication and deployment. It also provided practical experience in connecting different technologies to develop a complete web-based application.
+- Building a frontend application using React.js.
+- Developing REST APIs using Node.js and Express.js.
+- Connecting a backend application with MySQL.
+- Designing relational database tables and relationships.
+- Implementing authentication using JWT.
+- Hashing passwords using bcryptjs.
+- Managing environment variables and application configuration.
+- Testing API endpoints and database operations.
+- Deploying a frontend and backend application using Vercel and Railway.
+- Managing source code using Git and GitHub.
+
+## 14. Conclusion
+
+CampusConnect provides a structured platform for managing internship-related activities in a college environment. It brings student records, company information, internship opportunities, applications and interview details into a centralized application.
+
+The project demonstrates the integration of frontend development, backend API development, authentication and relational database management. It also provides practical experience in deploying and connecting different components of a full-stack web application.
 
 ---
 
-**Developed as an Academic Project**
-
 **Project Name:** CampusConnect – Smart Internship Management System
+
+**Project Type:** Academic Full-Stack Web Development Project
+
+**Developed By:** Neha
+
+**Course:** B.Tech – Computer Science and Engineering (AI & ML)
